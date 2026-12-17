@@ -1,4 +1,3 @@
-
 // =====================================
 // 1. TYPING ANIMATION
 // =====================================
@@ -16,6 +15,8 @@ let characterIndex = 0;
 let deleting = false;
 
 function typeRole() {
+    if (!typingText) return;
+
     const currentRole = roles[roleIndex];
 
     if (!deleting) {
@@ -182,24 +183,12 @@ if ("IntersectionObserver" in window) {
 
 
 // =====================================
-// 7. CONTACT FORM DEMO
+// 7. CONTACT FORM
 // =====================================
 
-const contactForm = document.getElementById("contactForm");
-const formMessage = document.getElementById("formMessage");
-
-if (contactForm && formMessage) {
-    contactForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        formMessage.textContent =
-            "Your form is working as a front-end demo. Messages are not sent yet; backend integration is still required.";
-
-        formMessage.style.color = "#60a5fa";
-
-        contactForm.reset();
-    });
-}
+// Contact form is handled by FormSubmit.
+// Do not use preventDefault() here.
+// The browser must submit the form to FormSubmit.
 
 
 // =====================================
@@ -213,4 +202,3 @@ if (currentYear) {
 }
 
 console.log("Sanchita's Portfolio is ready!");
-
