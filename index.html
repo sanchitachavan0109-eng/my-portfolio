@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -58,8 +58,8 @@
                     </div>
 
                     <div class="social-links">
-                        <a href="#contact" aria-label="Email">✉</a>
-                        <a href="#projects" aria-label="Projects">⌘</a>
+                        <a href="mailto:sanchitachavan0109@gmail.com" aria-label="Email">✉</a>
+                        <a href="https://github.com/sanchitachavan0109-eng" target="_blank" rel="noopener noreferrer" aria-label="GitHub">⌘</a>
                         <a href="#about" aria-label="About">↗</a>
                     </div>
                 </div>
@@ -346,7 +346,10 @@
 
                         <div class="contact-detail glass-card">
                             <span>✉</span>
-                            <div><small>EMAIL</small><strong>Add your email address</strong></div>
+                            <div>
+                                <small>EMAIL</small>
+                                <strong>sanchitachavan0109@gmail.com</strong>
+                            </div>
                         </div>
                         <div class="contact-detail glass-card">
                             <span>🎓</span>
@@ -358,19 +361,49 @@
                         </div>
                     </div>
 
-                    <form class="contact-form glass-card" id="contactForm">
+                    <!-- WORKING CONTACT FORM -->
+                    <form
+                        class="contact-form glass-card"
+                        id="contactForm"
+                        action="https://formsubmit.co/sanchitachavan0109@gmail.com"
+                        method="POST"
+                    >
+                        <input type="hidden" name="_subject" value="New Portfolio Contact Message">
+                        <input type="hidden" name="_template" value="table">
+
                         <label for="visitorName">Your Name</label>
-                        <input type="text" id="visitorName" name="name" placeholder="Enter your name" required>
+                        <input
+                            type="text"
+                            id="visitorName"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
 
                         <label for="visitorEmail">Your Email</label>
-                        <input type="email" id="visitorEmail" name="email" placeholder="Enter your email" required>
+                        <input
+                            type="email"
+                            id="visitorEmail"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
 
                         <label for="visitorMessage">Your Message</label>
-                        <textarea id="visitorMessage" name="message" rows="5" placeholder="Write your message..." required></textarea>
+                        <textarea
+                            id="visitorMessage"
+                            name="message"
+                            rows="5"
+                            placeholder="Write your message..."
+                            required
+                        ></textarea>
 
-                        <button type="submit" class="btn btn-primary form-button">Send Message <span>↗</span></button>
+                        <button type="submit" class="btn btn-primary form-button">
+                            Send Message <span>↗</span>
+                        </button>
+
                         <p id="formMessage" class="form-message" aria-live="polite">
-                            This demo form does not send messages yet. Backend connection is still pending.
+                            Your message will be sent to my email address.
                         </p>
                     </form>
                 </div>
