@@ -1,255 +1,372 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of a BSc Computer Science student and aspiring Web Developer.">
-    <title>My Portfolio | Web Developer</title>
+    <meta name="description" content="Portfolio of Sanchita Chavan, BSc Computer Science student and aspiring web developer.">
+    <title>Sanchita Chavan | Developer Portfolio</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
 <header class="site-header">
     <nav class="navbar container">
-        <a href="#home" class="brand">Portfolio<span>.</span></a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <a class="brand" href="#home">Portfolio<span>.</span></a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
         <div class="nav-links" id="navLinks">
-            <a href="#home" class="nav-link">Home</a>
-            <a href="#about" class="nav-link">About</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#education" class="nav-link">Education</a>
-            <a href="#contact" class="nav-link nav-cta">Contact Me</a>
+            <a class="nav-link active" href="#home">Home</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#education">Education</a>
+            <a class="nav-cta" href="#contact">Contact Me</a>
         </div>
     </nav>
 </header>
 
 <main>
-    <section class="hero section" id="home">
-        <div class="container hero-grid">
-            <div class="hero-content reveal">
-                <div class="availability"><span></span> Open to Internship Opportunities</div>
-                <p class="eyebrow">HELLO, I'M</p>
-                <h1>Sanchita <span>Chavan</span></h1>
-                <h2>I'm a <span id="typingText"></span><span class="cursor">|</span></h2>
-                <p class="hero-description">
-                    A passionate Computer Science student interested in web development.
-                    I enjoy learning new technologies and building simple, useful projects.
+
+<!-- HOME -->
+<section class="hero section" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content reveal">
+            <p class="eyebrow">AVAILABLE FOR INTERNSHIPS</p>
+
+            <p class="hero-intro">Hello, I'm</p>
+
+            <h1>Sanchita <span>Chavan</span></h1>
+
+            <h2 class="hero-role">
+                I'm a <span id="typingText">Web Developer</span>
+            </h2>
+
+            <p class="hero-description">
+                A BSc Computer Science student who enjoys building clean,
+                responsive websites and learning how things work behind the screen.
+            </p>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
+                <a class="btn btn-outline" href="Resume.pdf" download>
+                    Download Resume ↓
+                </a>
+            </div>
+
+            <div class="hero-socials">
+                <a href="mailto:sanchitachavan0109@gmail.com">Email ↗</a>
+                <a href="https://github.com/sanchitachavan0109-eng"
+                   target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal">
+            <div class="hero-card">
+                <div class="code-top">
+                    <i></i><i></i><i></i>
+                    <span>developer.js</span>
+                </div>
+
+                <div class="code-lines">
+                    <p><span class="code-purple">const</span> developer = {</p>
+                    <p class="indent"><span class="code-blue">name</span>: <span class="code-green">"Sanchita"</span>,</p>
+                    <p class="indent"><span class="code-blue">focus</span>: <span class="code-green">"Web Development"</span>,</p>
+                    <p class="indent"><span class="code-blue">learning</span>: <span class="code-green">"Every day"</span></p>
+                    <p>};</p>
+                    <p class="code-comment">// Building one step at a time</p>
+                </div>
+            </div>
+
+            <div class="floating-chip chip-html">HTML</div>
+            <div class="floating-chip chip-css">CSS</div>
+            <div class="floating-chip chip-js">JavaScript</div>
+            <div class="floating-chip chip-python">Python</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">GET TO KNOW ME</p>
+            <h2>About <span>Me</span></h2>
+            <p>A little introduction about my journey.</p>
+        </div>
+
+        <div class="about-card glass-card reveal">
+            <div class="about-mark">SC<span>.</span></div>
+
+            <div>
+                <h3>Curious mind. Creative builder.</h3>
+
+                <p>
+                    I'm currently pursuing a Bachelor of Science in Computer Science.
+                    I am interested in web development and enjoy turning ideas into
+                    simple, useful digital experiences.
                 </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">View My Work ↗</a>
-                    <a href="#contact" class="btn btn-outline">Contact Me</a>
-                </div>
-                <div class="social-links">
-                    <a href="mailto:sanchitachavan0109@gmail.com">Email</a>
-                    <a href="https://github.com/sanchitachavan0109-eng" target="_blank" rel="noopener">GitHub ↗</a>
-                </div>
-            </div>
 
-            <div class="hero-visual reveal">
-                <div class="profile-card glass-card">
-                    <div class="profile-top">
-                        <span class="profile-dot"></span>
-                        <span>MY PROFILE</span>
-                        <span class="profile-menu">•••</span>
-                    </div>
-                    <div class="avatar">SC</div>
-                    <h3>Sanchita Chavan</h3>
-                    <p class="profile-role">Computer Science Student</p>
-                    <div class="profile-status"><span></span> Available for opportunities</div>
-                    <div class="profile-tags">
-                        <span>HTML</span><span>CSS</span>
-                        <span>JavaScript</span><span>Python</span>
-                    </div>
-                    <div class="profile-bottom">
-                        <span>Based in India</span>
-                        <span>2027 Graduate</span>
-                    </div>
-                </div>
-                <div class="floating-chip chip-one">✦ Web Development</div>
-                <div class="floating-chip chip-two">⌘ Python</div>
-            </div>
-        </div>
-        <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
-    </section>
+                <p>
+                    I'm strengthening my foundation in HTML, CSS and JavaScript
+                    while also learning Python. My goal is to grow as a web developer
+                    through practical projects, internships and continuous learning.
+                </p>
 
-    <section class="section" id="about">
-        <div class="container">
-            <div class="section-heading reveal">
-                <p class="eyebrow">GET TO KNOW ME</p>
-                <h2>About <span>Me</span></h2>
-                <p>A little introduction about myself.</p>
-            </div>
-            <div class="about-grid">
-                <div class="glass-card about-card reveal">
-                    <div class="card-icon">✧</div>
-                    <h3>My Journey</h3>
-                    <p>
-                        I am a third-year BSc Computer Science student at the University
-                        of Mumbai. I am learning web development and improving my
-                        programming skills through practical projects.
-                    </p>
-                    <p>
-                        My goal is to become a skilled Web Developer and gain
-                        real-world experience through an internship.
-                    </p>
-                </div>
-                <div class="glass-card info-card reveal">
-                    <h3>Quick Information</h3>
-                    <div class="info-row"><span>Name</span><strong>Sanchita Chavan</strong></div>
-                    <div class="info-row"><span>Degree</span><strong>BSc Computer Science</strong></div>
-                    <div class="info-row"><span>College</span><strong>PVG College</strong></div>
-                    <div class="info-row"><span>Graduation</span><strong>2027</strong></div>
-                    <div class="info-row"><span>Interest</span><strong>Web Development</strong></div>
+                <div class="about-facts">
+                    <div><strong>2027</strong><span>Graduation Year</span></div>
+                    <div><strong>BSc CS</strong><span>Current Degree</span></div>
+                    <div><strong>Web Dev</strong><span>Career Interest</span></div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section class="section section-alt" id="skills">
-        <div class="container">
-            <div class="section-heading reveal">
-                <p class="eyebrow">WHAT I KNOW</p>
-                <h2>Skills & <span>Technologies</span></h2>
-                <p>Technologies I am learning and working with.</p>
-            </div>
-            <div class="filter-buttons reveal" id="skillFilters">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="frontend">Frontend</button>
-                <button class="filter-btn" data-filter="programming">Programming</button>
-                <button class="filter-btn" data-filter="database">Database</button>
-                <button class="filter-btn" data-filter="tools">Tools</button>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-card glass-card reveal" data-category="frontend"><span class="skill-symbol">5</span><h3>HTML</h3><p>Web Structure</p></div>
-                <div class="skill-card glass-card reveal" data-category="frontend"><span class="skill-symbol">3</span><h3>CSS</h3><p>Web Styling</p></div>
-                <div class="skill-card glass-card reveal" data-category="frontend"><span class="skill-symbol">JS</span><h3>JavaScript</h3><p>Basics</p></div>
-                <div class="skill-card glass-card reveal" data-category="programming"><span class="skill-symbol">Py</span><h3>Python</h3><p>Programming</p></div>
-                <div class="skill-card glass-card reveal" data-category="programming"><span class="skill-symbol">C</span><h3>C</h3><p>Programming</p></div>
-                <div class="skill-card glass-card reveal" data-category="programming"><span class="skill-symbol">C++</span><h3>C++</h3><p>Programming</p></div>
-                <div class="skill-card glass-card reveal" data-category="database"><span class="skill-symbol">DB</span><h3>SQLite</h3><p>Database Basics</p></div>
-                <div class="skill-card glass-card reveal" data-category="tools"><span class="skill-symbol">⌘</span><h3>Linux</h3><p>Basics</p></div>
-            </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section section-alt" id="skills">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">WHAT I'M LEARNING</p>
+            <h2>My <span>Skills</span></h2>
+            <p>Technologies and tools I use while learning and building projects.</p>
         </div>
-    </section>
 
-    <section class="section" id="projects">
-        <div class="container">
-            <div class="section-heading reveal">
-                <p class="eyebrow">MY WORK</p>
-                <h2>Featured <span>Projects</span></h2>
-                <p>Some practical work I have developed.</p>
-            </div>
-            <div class="project-grid">
-                <article class="project-card glass-card reveal">
-                    <div class="project-number">01</div>
-                    <div class="project-art">🍱</div>
-                    <p class="project-type">WEB DEVELOPMENT</p>
+        <div class="skills-grid">
+
+            <article class="skill-card glass-card reveal">
+                <div class="skill-icon">01</div>
+                <h3>HTML</h3>
+                <p>Creating structured and meaningful web pages.</p>
+                <div class="skill-track"><span style="width:85%"></span></div>
+                <small>Learning & Practising</small>
+            </article>
+
+            <article class="skill-card glass-card reveal">
+                <div class="skill-icon">02</div>
+                <h3>CSS</h3>
+                <p>Styling responsive layouts and user interfaces.</p>
+                <div class="skill-track"><span style="width:75%"></span></div>
+                <small>Learning & Practising</small>
+            </article>
+
+            <article class="skill-card glass-card reveal">
+                <div class="skill-icon">03</div>
+                <h3>JavaScript</h3>
+                <p>Adding interaction and dynamic behaviour to pages.</p>
+                <div class="skill-track"><span style="width:55%"></span></div>
+                <small>Learning & Practising</small>
+            </article>
+
+            <article class="skill-card glass-card reveal">
+                <div class="skill-icon">04</div>
+                <h3>Python</h3>
+                <p>Understanding programming and backend fundamentals.</p>
+                <div class="skill-track"><span style="width:60%"></span></div>
+                <small>Learning & Practising</small>
+            </article>
+
+        </div>
+
+        <div class="tools-line reveal">
+            <span>ALSO FAMILIAR WITH</span>
+            <b>C</b>
+            <b>C++</b>
+            <b>SQLite</b>
+            <b>Linux Basics</b>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">WHAT I'VE BUILT</p>
+            <h2>Featured <span>Project</span></h2>
+            <p>A practical project created as part of my learning journey.</p>
+        </div>
+
+        <article class="project-card glass-card reveal">
+
+            <div class="project-visual">
+                <div class="project-window">
+                    <div class="window-bar"><i></i><i></i><i></i></div>
+                    <div class="food-icon">♧</div>
                     <h3>Food Rescue</h3>
-                    <p>
-                        A food donation and food request management system with an
-                        admin panel. It helps manage food donations and requests.
-                    </p>
-                    <div class="project-tags"><span>Python</span><span>Flask</span><span>SQLite</span><span>HTML</span><span>CSS</span></div>
-                    <a class="project-link" href="https://github.com/sanchitachavan0109-eng/Food-Rescue" target="_blank" rel="noopener">View Project on GitHub ↗</a>
-                </article>
-                <article class="project-card glass-card reveal">
-                    <div class="project-number">02</div>
-                    <div class="project-art">💻</div>
-                    <p class="project-type">PERSONAL PROJECT</p>
-                    <h3>My Portfolio</h3>
-                    <p>
-                        A personal portfolio website to introduce myself, showcase
-                        my skills and projects, and share my contact information.
-                    </p>
-                    <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-                    <a class="project-link" href="https://github.com/sanchitachavan0109-eng/my-portfolio" target="_blank" rel="noopener">View Project on GitHub ↗</a>
-                </article>
-            </div>
-        </div>
-    </section>
+                    <p>Share food. Reduce waste. Help people.</p>
 
-    <section class="section section-alt" id="interests">
-        <div class="container">
-            <div class="section-heading reveal">
-                <p class="eyebrow">WHAT I ENJOY</p>
-                <h2>Areas of <span>Interest</span></h2>
-            </div>
-            <div class="interest-grid">
-                <div class="glass-card interest-card reveal"><span>🌐</span><h3>Web Development</h3><p>Creating websites and learning frontend development.</p></div>
-                <div class="glass-card interest-card reveal"><span>🐍</span><h3>Programming</h3><p>Improving logical thinking through programming.</p></div>
-                <div class="glass-card interest-card reveal"><span>🚀</span><h3>Learning</h3><p>Exploring new concepts and building practical projects.</p></div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="education">
-        <div class="container">
-            <div class="section-heading reveal">
-                <p class="eyebrow">MY BACKGROUND</p>
-                <h2>Education & <span>Learning</span></h2>
-            </div>
-            <div class="education-card glass-card reveal">
-                <div class="education-icon">🎓</div>
-                <div><p class="project-type">2024 – 2027</p><h3>Bachelor of Science in Computer Science</h3><p>PVG's College of Science and Technology</p><p>University of Mumbai</p></div>
-            </div>
-            <div class="education-card glass-card reveal">
-                <div class="education-icon">📜</div>
-                <div><p class="project-type">CERTIFICATION</p><h3>MS-CIT</h3><p>Completed</p></div>
-            </div>
-            <div class="resume-callout glass-card reveal">
-                <div><p class="eyebrow">MY RESUME</p><h3>Interested in my profile?</h3><p>View or download my resume.</p></div>
-                <a href="Resume.pdf" class="btn btn-primary" download>Download Resume ↓</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-alt" id="contact">
-        <div class="container">
-            <div class="section-heading reveal">
-                <p class="eyebrow">LET'S CONNECT</p>
-                <h2>Get In <span>Touch</span></h2>
-                <p>Feel free to contact me for opportunities or collaboration.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="glass-card contact-card reveal">
-                    <h3>Contact Information</h3>
-                    <p>I'm open to internship opportunities and learning experiences.</p>
-                    <div class="contact-detail"><span>✉</span><div><small>Email</small><a href="mailto:sanchitachavan0109@gmail.com">sanchitachavan0109@gmail.com</a></div></div>
-                    <div class="contact-detail"><span>⌘</span><div><small>GitHub</small><a href="https://github.com/sanchitachavan0109-eng" target="_blank" rel="noopener">Visit my GitHub</a></div></div>
+                    <div class="project-pills">
+                        <span>Donate Food</span>
+                        <span>Request Food</span>
+                        <span>Admin Panel</span>
+                    </div>
                 </div>
-                <form class="glass-card contact-form reveal" id="contactForm">
-                    <h3>Send Me a Message</h3>
-                    <input type="hidden" name="access_key" value="bbfc5c50-a132-4772-98a2-5d598ae0b5ab">
-                    <input type="hidden" name="subject" value="New Portfolio Contact">
-                    <input type="hidden" name="from_name" value="Portfolio Website">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-                    <label for="name">Your Name</label>
-                    <input id="name" type="text" name="name" placeholder="Enter your name" required>
-                    <label for="email">Your Email</label>
-                    <input id="email" type="email" name="email" placeholder="Enter your email" required>
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Write your message..." required></textarea>
-                    <button class="btn btn-primary" type="submit" id="submitButton">Send Message ↗</button>
-                    <p id="formMessage" role="status"></p>
-                </form>
             </div>
+
+            <div class="project-info">
+                <p class="eyebrow">PYTHON · FLASK · SQLITE</p>
+                <h3>Food Rescue Management System</h3>
+
+                <p>
+                    A food donation and food request management system that helps
+                    coordinate food donations and requests, with an admin panel
+                    to manage the process.
+                </p>
+
+                <ul>
+                    <li>Food donation and request features</li>
+                    <li>Admin panel for managing records</li>
+                    <li>Database-backed project</li>
+                </ul>
+
+                <a class="text-link"
+                   href="https://github.com/sanchitachavan0109-eng/Food-Rescue"
+                   target="_blank" rel="noopener noreferrer">
+                    View Project on GitHub ↗
+                </a>
+            </div>
+
+        </article>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section section-alt" id="education">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">MY ACADEMIC BACKGROUND</p>
+            <h2><span>Education</span></h2>
+            <p>The learning path I'm currently following.</p>
         </div>
-    </section>
+
+        <div class="education-card glass-card reveal">
+            <div class="education-date">2024 — 2027</div>
+
+            <div>
+                <h3>Bachelor of Science in Computer Science</h3>
+
+                <p class="education-place">
+                    Pune Vidyarthi Griha's College of Science and Technology, Ghatkopar
+                </p>
+
+                <p>University of Mumbai</p>
+
+                <p><strong>Third Year (TYBSc Computer Science) — Currently Pursuing</strong></p>
+            </div>
+
+            <div class="education-tag">CURRENTLY PURSUING</div>
+        </div>
+
+        <div class="education-card glass-card reveal">
+            <div class="education-date">CERTIFICATION</div>
+
+            <div>
+                <h3>MS-CIT</h3>
+                <p>Completed Maharashtra State Certificate in Information Technology.</p>
+            </div>
+
+            <div class="education-tag">COMPLETED</div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">LET'S CONNECT</p>
+            <h2>Get In <span>Touch</span></h2>
+            <p>Have an opportunity or want to discuss a project? Send me a message.</p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-copy glass-card reveal">
+                <p class="eyebrow">CONTACT DETAILS</p>
+                <h3>Let's start a conversation.</h3>
+
+                <p>
+                    I'm open to learning opportunities, web development internships
+                    and meaningful collaborations.
+                </p>
+
+                <a class="contact-email"
+                   href="mailto:sanchitachavan0109@gmail.com">
+                    sanchitachavan0109@gmail.com ↗
+                </a>
+            </div>
+
+            <form class="contact-form glass-card reveal" id="contactForm">
+
+                <input type="hidden" name="access_key"
+                    value="bbfc5c50-a132-4772-98a2-5d598ae0b5ab">
+
+                <input type="hidden" name="subject"
+                    value="New Portfolio Contact Message">
+
+                <input type="hidden" name="from_name"
+                    value="Portfolio Contact Form">
+
+                <input type="checkbox" name="botcheck"
+                    class="hidden-field" tabindex="-1" autocomplete="off">
+
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text"
+                    placeholder="Enter your name" required>
+
+                <label for="email">Your Email</label>
+                <input id="email" name="email" type="email"
+                    placeholder="Enter your email address" required>
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message" rows="5"
+                    placeholder="Write your message here..." required></textarea>
+
+                <button class="btn btn-primary submit-btn"
+                    id="submitButton" type="submit">
+                    Send Message ↗
+                </button>
+
+                <p class="form-message" id="formMessage"
+                    role="status" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+    </div>
+</section>
+
 </main>
 
 <footer class="footer">
     <div class="container footer-inner">
-        <a href="#home" class="brand">Portfolio<span>.</span></a>
-        <p>Designed & built with care by Sanchita Chavan.</p>
-        <p>© <span id="currentYear"></span> All Rights Reserved.</p>
+        <a class="brand" href="#home">Portfolio<span>.</span></a>
+        <p>Designed & built with care.</p>
+        <p>© <span id="currentYear"></span> Sanchita Chavan</p>
     </div>
 </footer>
 
-<button id="backToTop" aria-label="Back to top">↑</button>
-<script src="script.js"></script>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
 </body>
 </html>
