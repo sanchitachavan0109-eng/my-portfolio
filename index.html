@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-
 <body>
 
 <header class="site-header">
@@ -30,7 +29,9 @@
             <a class="nav-link" href="#about">About</a>
             <a class="nav-link" href="#skills">Skills</a>
             <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#services">Services</a>
             <a class="nav-link" href="#education">Education</a>
+            <a class="nav-link" href="#resume">Resume</a>
             <a class="nav-cta" href="#contact">Contact Me</a>
         </div>
     </nav>
@@ -44,8 +45,7 @@
 
         <div class="hero-content reveal">
             <p class="eyebrow">AVAILABLE FOR INTERNSHIPS</p>
-
-            <p class="hero-intro">Hello, I'm</p>
+            <p class="hero-intro">HELLO, I'M</p>
 
             <h1>Sanchita <span>Chavan</span></h1>
 
@@ -54,15 +54,14 @@
             </h2>
 
             <p class="hero-description">
-                A BSc Computer Science student who enjoys building clean,
-                responsive websites and learning how things work behind the screen.
+                I'm a BSc Computer Science student interested in web development.
+                I enjoy creating clean, responsive websites and learning how
+                technology can solve real-world problems.
             </p>
 
             <div class="hero-actions">
                 <a class="btn btn-primary" href="#projects">Explore My Work ↗</a>
-                <a class="btn btn-outline" href="Resume.pdf" download>
-                    Download Resume ↓
-                </a>
+                <a class="btn btn-outline" href="#contact">Let's Connect ↗</a>
             </div>
 
             <div class="hero-socials">
@@ -73,19 +72,21 @@
         </div>
 
         <div class="hero-visual reveal">
-            <div class="hero-card">
-                <div class="code-top">
-                    <i></i><i></i><i></i>
-                    <span>developer.js</span>
+            <div class="profile-card">
+                <div class="profile-avatar">SC<span>.</span></div>
+                <p class="profile-label">DEVELOPER IN PROGRESS</p>
+                <h3>Sanchita Chavan</h3>
+                <p class="profile-description">Computer Science Student</p>
+
+                <div class="profile-tags">
+                    <span>Creative Mind</span>
+                    <span>Tech Explorer</span>
+                    <span>Always Learning</span>
                 </div>
 
-                <div class="code-lines">
-                    <p><span class="code-purple">const</span> developer = {</p>
-                    <p class="indent"><span class="code-blue">name</span>: <span class="code-green">"Sanchita"</span>,</p>
-                    <p class="indent"><span class="code-blue">focus</span>: <span class="code-green">"Web Development"</span>,</p>
-                    <p class="indent"><span class="code-blue">learning</span>: <span class="code-green">"Every day"</span></p>
-                    <p>};</p>
-                    <p class="code-comment">// Building one step at a time</p>
+                <div class="profile-status">
+                    <span class="status-dot"></span>
+                    Open to Internship Opportunities
                 </div>
             </div>
 
@@ -96,6 +97,7 @@
         </div>
 
     </div>
+    <a class="scroll-hint" href="#about">SCROLL TO EXPLORE ↓</a>
 </section>
 
 <!-- ABOUT -->
@@ -105,33 +107,65 @@
         <div class="section-heading reveal">
             <p class="eyebrow">GET TO KNOW ME</p>
             <h2>About <span>Me</span></h2>
-            <p>A little introduction about my journey.</p>
+            <p>A little introduction about my journey and interests.</p>
         </div>
 
-        <div class="about-card glass-card reveal">
-            <div class="about-mark">SC<span>.</span></div>
+        <div class="about-layout">
+            <article class="about-card glass-card reveal">
+                <div class="about-mark">SC<span>.</span></div>
 
-            <div>
-                <h3>Curious mind. Creative builder.</h3>
+                <div class="about-story">
+                    <p class="eyebrow">MY STORY</p>
+                    <h3>Turning curiosity into creativity.</h3>
 
-                <p>
-                    I'm currently pursuing a Bachelor of Science in Computer Science.
-                    I am interested in web development and enjoy turning ideas into
-                    simple, useful digital experiences.
-                </p>
+                    <p>
+                        I'm currently pursuing a Bachelor of Science in Computer
+                        Science. I am interested in web development and enjoy
+                        turning ideas into simple, useful digital experiences.
+                    </p>
 
-                <p>
-                    I'm strengthening my foundation in HTML, CSS and JavaScript
-                    while also learning Python. My goal is to grow as a web developer
-                    through practical projects, internships and continuous learning.
-                </p>
+                    <p>
+                        I'm strengthening my foundation in HTML, CSS and
+                        JavaScript while also learning Python. I believe in
+                        learning by practising and building projects.
+                    </p>
 
-                <div class="about-facts">
-                    <div><strong>2027</strong><span>Graduation Year</span></div>
-                    <div><strong>BSc CS</strong><span>Current Degree</span></div>
-                    <div><strong>Web Dev</strong><span>Career Interest</span></div>
+                    <p>
+                        My goal is to grow as a web developer through practical
+                        experience, internships and continuous learning.
+                    </p>
                 </div>
-            </div>
+            </article>
+
+            <aside class="quick-info glass-card reveal">
+                <p class="eyebrow">QUICK INFO</p>
+                <h3>A little about me</h3>
+
+                <div class="info-item">
+                    <span>Name</span>
+                    <strong>Sanchita Chavan</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Education</span>
+                    <strong>BSc Computer Science</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Interests</span>
+                    <strong>Web Development</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Looking For</span>
+                    <strong>Internship Opportunities</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Graduation</span>
+                    <strong>2027</strong>
+                </div>
+            </aside>
         </div>
 
     </div>
@@ -142,54 +176,106 @@
     <div class="container">
 
         <div class="section-heading reveal">
-            <p class="eyebrow">WHAT I'M LEARNING</p>
-            <h2>My <span>Skills</span></h2>
-            <p>Technologies and tools I use while learning and building projects.</p>
+            <p class="eyebrow">WHAT I KNOW</p>
+            <h2>Skills & <span>Technologies</span></h2>
+            <p>Technologies and tools I am learning and practising.</p>
         </div>
 
-        <div class="skills-grid">
+        <div class="skill-category-grid">
 
-            <article class="skill-card glass-card reveal">
-                <div class="skill-icon">01</div>
-                <h3>HTML</h3>
-                <p>Creating structured and meaningful web pages.</p>
-                <div class="skill-track"><span style="width:85%"></span></div>
-                <small>Learning & Practising</small>
+            <article class="skill-category glass-card reveal">
+                <div class="category-heading">
+                    <span class="category-number">01</span>
+                    <div>
+                        <p class="eyebrow">FRONTEND</p>
+                        <h3>Web Development</h3>
+                    </div>
+                </div>
+
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-symbol">H</div>
+                        <div><strong>HTML</strong><small>Learning & Practising</small></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-symbol">C</div>
+                        <div><strong>CSS</strong><small>Learning & Practising</small></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-symbol">JS</div>
+                        <div><strong>JavaScript</strong><small>Basics</small></div>
+                    </div>
+                </div>
             </article>
 
-            <article class="skill-card glass-card reveal">
-                <div class="skill-icon">02</div>
-                <h3>CSS</h3>
-                <p>Styling responsive layouts and user interfaces.</p>
-                <div class="skill-track"><span style="width:75%"></span></div>
-                <small>Learning & Practising</small>
+            <article class="skill-category glass-card reveal">
+                <div class="category-heading">
+                    <span class="category-number">02</span>
+                    <div>
+                        <p class="eyebrow">PROGRAMMING</p>
+                        <h3>Programming Languages</h3>
+                    </div>
+                </div>
+
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-symbol">Py</div>
+                        <div><strong>Python</strong><small>Learning & Practising</small></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-symbol">C</div>
+                        <div><strong>C</strong><small>Familiar</small></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-symbol">C++</div>
+                        <div><strong>C++</strong><small>Familiar</small></div>
+                    </div>
+                </div>
             </article>
 
-            <article class="skill-card glass-card reveal">
-                <div class="skill-icon">03</div>
-                <h3>JavaScript</h3>
-                <p>Adding interaction and dynamic behaviour to pages.</p>
-                <div class="skill-track"><span style="width:55%"></span></div>
-                <small>Learning & Practising</small>
+            <article class="skill-category glass-card reveal">
+                <div class="category-heading">
+                    <span class="category-number">03</span>
+                    <div>
+                        <p class="eyebrow">DATABASE</p>
+                        <h3>Backend & Database</h3>
+                    </div>
+                </div>
+
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-symbol">Fl</div>
+                        <div><strong>Flask</strong><small>Used in Food Rescue project</small></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-symbol">SQL</div>
+                        <div><strong>SQLite</strong><small>Familiar</small></div>
+                    </div>
+                </div>
             </article>
 
-            <article class="skill-card glass-card reveal">
-                <div class="skill-icon">04</div>
-                <h3>Python</h3>
-                <p>Understanding programming and backend fundamentals.</p>
-                <div class="skill-track"><span style="width:60%"></span></div>
-                <small>Learning & Practising</small>
+            <article class="skill-category glass-card reveal">
+                <div class="category-heading">
+                    <span class="category-number">04</span>
+                    <div>
+                        <p class="eyebrow">FUNDAMENTALS</p>
+                        <h3>Tools & Basics</h3>
+                    </div>
+                </div>
+
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-symbol">Li</div>
+                        <div><strong>Linux</strong><small>Basics</small></div>
+                    </div>
+                </div>
             </article>
 
         </div>
 
-        <div class="tools-line reveal">
-            <span>ALSO FAMILIAR WITH</span>
-            <b>C</b>
-            <b>C++</b>
-            <b>SQLite</b>
-            <b>Linux Basics</b>
-        </div>
+        <p class="skills-note reveal">
+            I am continuously improving my skills through learning and practical projects.
+        </p>
 
     </div>
 </section>
@@ -248,37 +334,111 @@
     </div>
 </section>
 
+<!-- SERVICES / INTERESTS -->
+<section class="section section-alt" id="services">
+    <div class="container">
+
+        <div class="section-heading reveal">
+            <p class="eyebrow">WHAT I'M INTERESTED IN</p>
+            <h2>Areas of <span>Interest</span></h2>
+            <p>Fields I am exploring as I develop my technical skills.</p>
+        </div>
+
+        <div class="interest-grid">
+
+            <article class="interest-card glass-card reveal">
+                <div class="interest-icon">&lt;/&gt;</div>
+                <p class="eyebrow">01</p>
+                <h3>Web Development</h3>
+                <p>
+                    Building responsive and user-friendly websites using
+                    HTML, CSS and JavaScript.
+                </p>
+            </article>
+
+            <article class="interest-card glass-card reveal">
+                <div class="interest-icon">{ }</div>
+                <p class="eyebrow">02</p>
+                <h3>Python Programming</h3>
+                <p>
+                    Improving programming logic and learning to build
+                    practical applications using Python.
+                </p>
+            </article>
+
+            <article class="interest-card glass-card reveal">
+                <div class="interest-icon">DB</div>
+                <p class="eyebrow">03</p>
+                <h3>Database Concepts</h3>
+                <p>
+                    Understanding how applications store and manage
+                    information using databases.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+
 <!-- EDUCATION -->
-<section class="section section-alt" id="education">
+<section class="section" id="education">
     <div class="container">
 
         <div class="section-heading reveal">
             <p class="eyebrow">MY ACADEMIC BACKGROUND</p>
-            <h2><span>Education</span></h2>
+            <h2>Education & <span>Learning</span></h2>
             <p>The learning path I'm currently following.</p>
         </div>
 
-        <div class="education-card glass-card reveal">
-            <div class="education-date">2024 — 2027</div>
-            <div>
-                <h3>Bachelor of Science in Computer Science</h3>
-                <p class="education-place">
-                    Pune Vidyarthi Griha's College of Science and Technology, Ghatkopar
+        <div class="education-timeline">
+
+            <article class="education-card glass-card reveal">
+                <div class="education-date">2024 — 2027</div>
+                <div class="education-details">
+                    <p class="eyebrow">UNDERGRADUATE</p>
+                    <h3>Bachelor of Science in Computer Science</h3>
+                    <p class="education-place">
+                        Pune Vidyarthi Griha's College of Science and Technology,
+                        Ghatkopar
+                    </p>
+                    <p>University of Mumbai</p>
+                </div>
+                <div class="education-tag">PURSUING</div>
+            </article>
+
+            <article class="education-card glass-card reveal">
+                <div class="education-date">CERTIFICATION</div>
+                <div class="education-details">
+                    <p class="eyebrow">COMPLETED</p>
+                    <h3>MS-CIT</h3>
+                    <p>
+                        Maharashtra State Certificate in Information Technology.
+                    </p>
+                </div>
+                <div class="education-tag">COMPLETED</div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- RESUME -->
+<section class="section section-alt" id="resume">
+    <div class="container">
+        <div class="resume-card glass-card reveal">
+            <div class="resume-content">
+                <p class="eyebrow">MY RESUME</p>
+                <h2>Want to know more <span>about me?</span></h2>
+                <p>
+                    Take a look at my resume to know more about my education,
+                    skills and project experience.
                 </p>
-                <p>University of Mumbai</p>
+                <a class="btn btn-primary" href="Resume.pdf" download>
+                    Download Resume ↓
+                </a>
             </div>
-            <div class="education-tag">UNDERGRADUATE</div>
+            <div class="resume-icon">CV<span>.</span></div>
         </div>
-
-        <div class="education-card glass-card reveal">
-            <div class="education-date">CERTIFICATION</div>
-            <div>
-                <h3>MS-CIT</h3>
-                <p>Completed Maharashtra State Certificate in Information Technology.</p>
-            </div>
-            <div class="education-tag">COMPLETED</div>
-        </div>
-
     </div>
 </section>
 
@@ -306,6 +466,12 @@
                 <a class="contact-email"
                    href="mailto:sanchitachavan0109@gmail.com">
                     sanchitachavan0109@gmail.com ↗
+                </a>
+
+                <a class="contact-social"
+                   href="https://github.com/sanchitachavan0109-eng"
+                   target="_blank" rel="noopener noreferrer">
+                    GitHub Profile ↗
                 </a>
             </div>
 
