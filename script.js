@@ -1,235 +1,160 @@
 
-// =====================================
-// 1. TYPING ANIMATION
-// =====================================
-
+// Typing animation
 const typingText = document.getElementById("typingText");
-
-const roles = [
-    "Web Developer",
-    "Python Developer",
-    "Computer Science Student"
-];
-
+const roles = ["Web Developer", "Python Developer", "Computer Science Student"];
 let roleIndex = 0;
 let characterIndex = 0;
 let deleting = false;
 
 function typeRole() {
     if (!typingText) return;
-
     const currentRole = roles[roleIndex];
 
     if (!deleting) {
         typingText.textContent = currentRole.substring(0, characterIndex + 1);
         characterIndex++;
-
         if (characterIndex === currentRole.length) {
             deleting = true;
-            setTimeout(typeRole, 1300);
+            setTimeout(typeRole, 1400);
             return;
         }
     } else {
         typingText.textContent = currentRole.substring(0, characterIndex - 1);
         characterIndex--;
-
         if (characterIndex === 0) {
             deleting = false;
             roleIndex = (roleIndex + 1) % roles.length;
         }
     }
-
     setTimeout(typeRole, deleting ? 55 : 100);
 }
+typeRole();
 
-if (typingText) typeRole();
-
-
-// =====================================
-// 2. MOBILE NAVIGATION
-// =====================================
-
+// Mobile navigation
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-const navItems = document.querySelectorAll(".nav-link, .nav-cta");
 
 if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", function () {
-        const isOpen = navLinks.classList.toggle("open");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation" : "Open navigation"
-        );
+    menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+        menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
     });
 
-    navItems.forEach(function (link) {
-        link.addEventListener("click", function () {
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.addEventListener("click", () => {
             navLinks.classList.remove("open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.setAttribute("aria-label", "Open navigation");
+            menuToggle.textContent = "☰";
         });
     });
 }
 
+// Skill filters
+const skillButtons = document.querySelectorAll("#skillFilters .filter-btn");
+const skillCards = document.querySelectorAll(".skill-card");
 
-// =====================================
-// 3. SCROLL REVEAL
-// =====================================
+skillButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        skillButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
 
-const revealElements = document.querySelectorAll(".reveal");
-
-if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(
-        function (entries, observer) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.12 }
-    );
-
-    revealElements.forEach(function (element) {
-        revealObserver.observe(element);
+        const filter = button.dataset.filter;
+        skillCards.forEach(card => {
+            card.classList.toggle(
+                "hidden",
+                filter !== "all" && card.dataset.category !== filter
+            );
+        });
     });
-} else {
-    revealElements.forEach(function (element) {
-        element.classList.add("visible");
+});
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
     });
-}
+}, { threshold: 0.12 });
 
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
 
-// =====================================
-// 4. BACK TO TOP
-// =====================================
+// Active navigation
+const sections = document.querySelectorAll("main section[id]");
+const navItems = document.querySelectorAll(".nav-link");
 
-const backToTop = document.getElementById("backToTop");
+window.addEventListener("scroll", () => {
+    let current = "home";
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            current = section.id;
+        }
+    });
 
-window.addEventListener("scroll", function () {
+    navItems.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === `#${current}`
+        );
+    });
+
+    const backToTop = document.getElementById("backToTop");
     if (backToTop) {
         backToTop.classList.toggle("show", window.scrollY > 400);
     }
 });
 
+// Back to top
+const backToTop = document.getElementById("backToTop");
 if (backToTop) {
-    backToTop.addEventListener("click", function () {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    backToTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
     });
 }
 
-
-// =====================================
-// 5. ACTIVE NAVIGATION LINK
-// =====================================
-
-const pageSections = document.querySelectorAll("main section[id]");
-const navigationLinks = document.querySelectorAll(".nav-link");
-
-if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(
-        function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    navigationLinks.forEach(function (link) {
-                        link.classList.toggle(
-                            "active",
-                            link.getAttribute("href") === "#" + entry.target.id
-                        );
-                    });
-                }
-            });
-        },
-        { rootMargin: "-35% 0px -55% 0px" }
-    );
-
-    pageSections.forEach(function (section) {
-        sectionObserver.observe(section);
-    });
-}
-
-
-// =====================================
-// 6. CONTACT FORM - WEB3FORMS
-// =====================================
-
+// Contact form
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
 const submitButton = document.getElementById("submitButton");
 
-if (contactForm && formMessage) {
-    contactForm.addEventListener("submit", async function (event) {
+if (contactForm) {
+    contactForm.addEventListener("submit", async function(event) {
         event.preventDefault();
-
-        if (!contactForm.reportValidity()) return;
-
-        const originalButtonText = submitButton
-            ? submitButton.innerHTML
-            : "";
 
         if (submitButton) {
             submitButton.disabled = true;
             submitButton.textContent = "Sending...";
         }
 
-        formMessage.textContent = "Sending your message...";
-        formMessage.style.color = "#62d5ed";
+        if (formMessage) formMessage.textContent = "";
 
         try {
-            const response = await fetch(
-                "https://api.web3forms.com/submit",
-                {
-                    method: "POST",
-                    body: new FormData(contactForm)
-                }
-            );
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: new FormData(contactForm)
+            });
 
             const result = await response.json();
 
-            if (response.ok && result.success) {
-                formMessage.textContent =
-                    "Message sent successfully! Thank you for contacting me.";
-
-                formMessage.style.color = "#5ce0a1";
+            if (result.success) {
+                formMessage.textContent = "Message sent successfully!";
                 contactForm.reset();
-
             } else {
-                formMessage.textContent =
-                    result.message || "Message could not be sent. Please try again.";
-
-                formMessage.style.color = "#ff9b9b";
+                formMessage.textContent = "Unable to send. Please try again.";
             }
-
         } catch (error) {
-            formMessage.textContent =
-                "Network error. Please check your internet connection and try again.";
-
-            formMessage.style.color = "#ff9b9b";
-
+            formMessage.textContent = "Something went wrong. Please try again.";
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
-                submitButton.innerHTML = originalButtonText;
+                submitButton.textContent = "Send Message ↗";
             }
         }
     });
 }
 
-
-// =====================================
-// 7. AUTOMATIC FOOTER YEAR
-// =====================================
-
+// Footer year
 const currentYear = document.getElementById("currentYear");
-
-if (currentYear) {
-    currentYear.textContent = new Date().getFullYear();
-}
-
-console.log("Sanchita's Portfolio is ready!");
+if (currentYear) currentYear.textContent = new Date().getFullYear();
