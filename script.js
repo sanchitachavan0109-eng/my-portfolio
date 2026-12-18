@@ -1,3 +1,4 @@
+
 // =====================================
 // 1. TYPING ANIMATION
 // =====================================
@@ -41,13 +42,11 @@ function typeRole() {
     setTimeout(typeRole, deleting ? 55 : 100);
 }
 
-if (typingText) {
-    typeRole();
-}
+if (typingText) typeRole();
 
 
 // =====================================
-// 2. MOBILE NAVIGATION MENU
+// 2. MOBILE NAVIGATION
 // =====================================
 
 const menuToggle = document.getElementById("menuToggle");
@@ -76,22 +75,23 @@ if (menuToggle && navLinks) {
 
 
 // =====================================
-// 3. SCROLL REVEAL ANIMATION
+// 3. SCROLL REVEAL
 // =====================================
 
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(function (entries, observer) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.12
-    });
+    const revealObserver = new IntersectionObserver(
+        function (entries, observer) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
 
     revealElements.forEach(function (element) {
         revealObserver.observe(element);
@@ -104,41 +104,14 @@ if ("IntersectionObserver" in window) {
 
 
 // =====================================
-// 4. SKILL BAR ANIMATION
-// =====================================
-
-const skillsSection = document.querySelector("#skills");
-const skillsGrid = document.querySelector(".skills-grid");
-
-if (skillsSection && skillsGrid && "IntersectionObserver" in window) {
-    const skillsObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                skillsGrid.classList.add("visible");
-                skillsObserver.disconnect();
-            }
-        });
-    }, {
-        threshold: 0.2
-    });
-
-    skillsObserver.observe(skillsSection);
-} else if (skillsGrid) {
-    skillsGrid.classList.add("visible");
-}
-
-
-// =====================================
-// 5. BACK TO TOP BUTTON
+// 4. BACK TO TOP
 // =====================================
 
 const backToTop = document.getElementById("backToTop");
 
 window.addEventListener("scroll", function () {
-    if (backToTop && window.scrollY > 400) {
-        backToTop.classList.add("show");
-    } else if (backToTop) {
-        backToTop.classList.remove("show");
+    if (backToTop) {
+        backToTop.classList.toggle("show", window.scrollY > 400);
     }
 });
 
@@ -153,28 +126,28 @@ if (backToTop) {
 
 
 // =====================================
-// 6. ACTIVE NAVIGATION LINK
+// 5. ACTIVE NAVIGATION LINK
 // =====================================
 
 const pageSections = document.querySelectorAll("main section[id]");
 const navigationLinks = document.querySelectorAll(".nav-link");
 
 if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                navigationLinks.forEach(function (link) {
-                    link.classList.remove("active");
-
-                    if (link.getAttribute("href") === "#" + entry.target.id) {
-                        link.classList.add("active");
-                    }
-                });
-            }
-        });
-    }, {
-        rootMargin: "-35% 0px -55% 0px"
-    });
+    const sectionObserver = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    navigationLinks.forEach(function (link) {
+                        link.classList.toggle(
+                            "active",
+                            link.getAttribute("href") === "#" + entry.target.id
+                        );
+                    });
+                }
+            });
+        },
+        { rootMargin: "-35% 0px -55% 0px" }
+    );
 
     pageSections.forEach(function (section) {
         sectionObserver.observe(section);
@@ -183,16 +156,74 @@ if ("IntersectionObserver" in window) {
 
 
 // =====================================
-// 7. CONTACT FORM
+// 6. CONTACT FORM - WEB3FORMS
 // =====================================
 
-// Contact form is handled by FormSubmit.
-// Do not use preventDefault() here.
-// The browser must submit the form to FormSubmit.
+const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitButton");
+
+if (contactForm && formMessage) {
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (!contactForm.reportValidity()) return;
+
+        const originalButtonText = submitButton
+            ? submitButton.innerHTML
+            : "";
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+        }
+
+        formMessage.textContent = "Sending your message...";
+        formMessage.style.color = "#62d5ed";
+
+        try {
+            const response = await fetch(
+                "https://api.web3forms.com/submit",
+                {
+                    method: "POST",
+                    body: new FormData(contactForm)
+                }
+            );
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                formMessage.textContent =
+                    "Message sent successfully! Thank you for contacting me.";
+
+                formMessage.style.color = "#5ce0a1";
+                contactForm.reset();
+
+            } else {
+                formMessage.textContent =
+                    result.message || "Message could not be sent. Please try again.";
+
+                formMessage.style.color = "#ff9b9b";
+            }
+
+        } catch (error) {
+            formMessage.textContent =
+                "Network error. Please check your internet connection and try again.";
+
+            formMessage.style.color = "#ff9b9b";
+
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonText;
+            }
+        }
+    });
+}
 
 
 // =====================================
-// 8. AUTOMATIC FOOTER YEAR
+// 7. AUTOMATIC FOOTER YEAR
 // =====================================
 
 const currentYear = document.getElementById("currentYear");
